@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<!-- Declara que este documento usa HTML5 -->
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | Escola Digital Livre</title>
+    <!-- Cada página tem um título diferente na aba do navegador -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Conecta o arquivo de estilos (CSS) -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Importando fonte do Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+    <!-- Ícones Material Symbols -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome -->
+</head>
+
+<body class="auth-page">
+
+    <!-- Esta página possui um layout próprio para autenticação -->
+
+    <div class="auth-wrapper">
+
+        <!-- LADO ESQUERDO: painel de apresentação -->
+
+        <aside class="auth-side">
+
+            <a href="index.html" class="logo">
+
+                <img src="./assets/logo.png" alt="Logo Escola Digital Livre">
+
+                <span class="logo-text">
+                    <span class="logo-title">Escola Digital Livre</span>
+                    <span class="logo-subtitle">Tecnologia para todos</span>
+                </span>
+
+            </a>
+
+            <div>
+
+                <h2 class="auth-side-title">
+                    Aprenda tecnologia de forma simples e gratuita
+                </h2>
+
+                <ul class="auth-benefits">
+
+                    <li>
+                        <span class="material-symbols-outlined" aria-hidden="true">
+                            check_circle
+                        </span>
+                        Cursos 100% gratuitos
+                    </li>
+
+                    <li>
+                        <span class="material-symbols-outlined" aria-hidden="true">
+                            check_circle
+                        </span>
+                        Conteúdo feito para iniciantes
+                    </li>
+
+                    <li>
+                        <span class="material-symbols-outlined" aria-hidden="true">
+                            check_circle
+                        </span>
+                        Estude quando e onde quiser
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <small class="auth-side-footer">
+                &copy; Escola Digital Livre
+            </small>
+
+        </aside>
+
+
+        <!-- LADO DIREITO: formulário de login -->
+
+        <main class="auth-main">
+
+            <a href="index.html" class="auth-back">
+
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">
+                    arrow_back
+                </span>
+
+                Voltar para o início
+
+            </a>
+
+
+            <div class="auth-card">
+
+                <h1 class="auth-title">
+                    Bem-vindo de volta!
+                </h1>
+
+                <p class="auth-subtitle">
+                    Entre na sua conta para continuar estudando.
+                </p>
+
+
+                <!-- FORMULÁRIO DE LOGIN -->
+
+                <form id="form-login">
+
+                    <!-- CAMPO DE E-MAIL -->
+
+                    <div class="form-group">
+
+                        <label for="login-email">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="login-email"
+                            name="email"
+                            class="form-control"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CAMPO DE SENHA -->
+
+                    <div class="form-group">
+
+                        <label for="login-senha">
+                            Senha
+                        </label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="login-senha"
+                                name="senha"
+                                class="form-control"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <!-- Botão para mostrar ou esconder a senha -->
+
+                            <button
+                                type="button"
+                                class="toggle-senha"
+                                data-alvo="login-senha"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false"
+                            >
+
+                                <span class="material-symbols-outlined" aria-hidden="true">
+                                    visibility
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- OPÇÕES DO FORMULÁRIO -->
+
+                    <div class="form-options">
+
+                        <label class="checkbox">
+
+                            <input
+                                type="checkbox"
+                                id="lembrar"
+                                name="lembrar"
+                            >
+
+                            Lembrar de mim
+
+                        </label>
+
+                        <a href="#" class="form-link" id="esqueci-senha">
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+
+                    <!-- BOTÃO DE ENTRAR -->
+
+                    <button type="submit" class="btn-form" id="btn-entrar">
+                        Entrar
+                    </button>
+
+
+                    <!-- MENSAGENS DE ERRO OU SUCESSO -->
+
+                    <p
+                        class="form-message"
+                        id="msg-login"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <!-- LINK PARA CADASTRO -->
+
+                <p class="auth-switch">
+
+                    Ainda não tem conta?
+
+                    <a href="cadastro.html" class="form-link">
+                        Cadastre-se grátis
+                    </a>
+
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- 1º) Biblioteca do Supabase -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- 2º) Configuração do Supabase -->
+
+    <script src="js/supabase-config.js"></script>
+
+
+    <!-- 3º) Script principal da página -->
+
+    <script src="js/script.js"></script>
+
+
+    <!-- 4º) Funções específicas da página de login -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Localiza os elementos do formulário
+
+            const formulario = document.getElementById("form-login");
+
+            const campoEmail = document.getElementById("login-email");
+
+            const campoSenha = document.getElementById("login-senha");
+
+            const botaoEntrar = document.getElementById("btn-entrar");
+
+            const mensagem = document.getElementById("msg-login");
+
+            const botaoEsqueciSenha = document.getElementById("esqueci-senha");
+
+
+            // Verifica se os elementos existem
+
+            if (!formulario || !campoEmail || !campoSenha || !botaoEntrar || !mensagem) {
+                console.error("Não foi possível localizar os elementos do login.");
+                return;
+            }
+
+
+            // Função para mostrar mensagens
+
+            function mostrarMensagem(texto, tipo) {
+
+                mensagem.textContent = texto;
+
+                mensagem.className = "form-message " + tipo;
+
+            }
+
+
+            // =========================================
+            // MOSTRAR E ESCONDER SENHA
+            // =========================================
+
+            document.querySelectorAll(".toggle-senha").forEach(function (botao) {
+
+                botao.addEventListener("click", function () {
+
+                    const idCampo = botao.getAttribute("data-alvo");
+
+                    const campo = document.getElementById(idCampo);
+
+                    if (!campo) return;
+
+                    const mostrando = campo.type === "password";
+
+                    campo.type = mostrando ? "text" : "password";
+
+                    botao.setAttribute("aria-label", mostrando ? "Esconder senha" : "Mostrar senha");
+
+                    botao.setAttribute("aria-pressed", String(mostrando));
+
+                    const icone = botao.querySelector("span");
+
+                    if (icone) {
+                        icone.textContent = mostrando ? "visibility_off" : "visibility";
+                    }
+
+                });
+
+            });
+
+
+            // =========================================
+            // LOGIN COM SUPABASE
+            // =========================================
+
+            formulario.addEventListener("submit", async function (evento) {
+
+                // Impede o recarregamento da página
+
+                evento.preventDefault();
+
+
+                // Obtém os valores digitados
+
+                const email = campoEmail.value.trim();
+
+                const senha = campoSenha.value;
+
+
+                // Verifica os campos
+
+                if (!email || !senha) {
+
+                    mostrarMensagem("Preencha todos os campos.", "erro");
+
+                    return;
+
+                }
+
+
+                // Verifica se o e-mail tem formato válido
+
+                if (!campoEmail.checkValidity()) {
+
+                    mostrarMensagem("Digite um e-mail válido.", "erro");
+
+                    campoEmail.focus();
+
+                    return;
+
+                }
+
+
+                // Verifica se o Supabase está disponível
+
+                if (
+                    typeof window.supabase === "undefined" ||
+                    typeof window.supabaseClient === "undefined"
+                ) {
+
+                    mostrarMensagem(
+                        "Erro de conexão. Verifique a configuração do Supabase.",
+                        "erro"
+                    );
+
+                    console.error("Supabase ou supabaseClient não encontrado.");
+
+                    return;
+
+                }
+
+
+                // Desativa o botão durante a autenticação
+
+                botaoEntrar.disabled = true;
+
+                botaoEntrar.textContent = "Entrando...";
+
+                mostrarMensagem("Verificando seus dados...", "carregando");
+
+
+                try {
+
+                    // Realiza o login com e-mail e senha
+
+                    const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+
+                        email: email,
+
+                        password: senha
+
+                    });
+
+
+                    // Verifica se ocorreu algum erro
+
+                    if (error) {
+
+                        console.error("Erro no login:", error);
+
+                        mostrarMensagem(
+                            "E-mail ou senha incorretos. Confira seus dados e tente novamente.",
+                            "erro"
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Confirma se o usuário foi autenticado
+
+                    if (!data || !data.user) {
+
+                        mostrarMensagem(
+                            "Não foi possível confirmar seu acesso. Tente novamente.",
+                            "erro"
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Login realizado
+
+                    mostrarMensagem(
+                        "Login realizado com sucesso! Redirecionando...",
+                        "sucesso"
+                    );
+
+
+                    // Redireciona para a página inicial
+
+                    setTimeout(function () {
+
+                        window.location.href = "index.html";
+
+                    }, 1200);
+
+
+                } catch (erro) {
+
+                    console.error("Erro inesperado:", erro);
+
+                    mostrarMensagem(
+                        "Ocorreu um erro inesperado. Tente novamente.",
+                        "erro"
+                    );
+
+                } finally {
+
+                    // Reativa o botão caso a página continue aberta
+
+                    botaoEntrar.disabled = false;
+
+                    botaoEntrar.textContent = "Entrar";
+
+                }
+
+            });
+
+
+            // =========================================
+            // RECUPERAÇÃO DE SENHA
+            // =========================================
+
+            if (botaoEsqueciSenha) {
+
+                botaoEsqueciSenha.addEventListener("click", async function (evento) {
+
+                    evento.preventDefault();
+
+                    const email = campoEmail.value.trim();
+
+                    if (!email || !campoEmail.checkValidity()) {
+
+                        mostrarMensagem(
+                            "Digite seu e-mail para receber as instruções de recuperação.",
+                            "erro"
+                        );
+
+                        campoEmail.focus();
+
+                        return;
+
+                    }
+
+
+                    if (
+                        typeof window.supabaseClient === "undefined"
+                    ) {
+
+                        mostrarMensagem(
+                            "Erro de conexão com o servidor.",
+                            "erro"
+                        );
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        const { error } = await window.supabaseClient.auth.resetPasswordForEmail(email, {
+
+                            redirectTo: window.location.origin + "/redefinir-senha.html"
+
+                        });
+
+
+                        if (error) {
+
+                            console.error(error);
+
+                            mostrarMensagem(
+                                "Não foi possível enviar as instruções. Tente novamente.",
+                                "erro"
+                            );
+
+                            return;
+
+                        }
+
+
+                        mostrarMensagem(
+                            "Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.",
+                            "sucesso"
+                        );
+
+
+                    } catch (erro) {
+
+                        console.error(erro);
+
+                        mostrarMensagem(
+                            "Erro ao solicitar recuperação de senha.",
+                            "erro"
+                        );
+
+                    }
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

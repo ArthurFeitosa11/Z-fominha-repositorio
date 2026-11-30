@@ -1416,3 +1416,71 @@ img {
     }
 
 }
+
+
+/* ========================================= */
+/* MELHORIAS COMPLEMENTARES                 */
+/* ========================================= */
+
+/* Melhora a experiência de rolagem */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px;
+}
+
+/* Evita que imagens fiquem visualmente desalinhadas */
+.product-image img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* Padroniza a altura dos cartões */
+.product-card {
+    height: 100%;
+}
+
+/* Melhora a interação com os botões */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(241, 14, 32, 0.35);
+    outline-offset: 3px;
+}
+
+/* Evita animações exageradas em dispositivos móveis */
+@media (hover: none) {
+    .product-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .product-card:hover .product-image img {
+        transform: none;
+    }
+}
+
+/* Estado de botão desativado */
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Melhora a leitura em telas pequenas */
+@media (max-width: 480px) {
+    .cart-total {
+        font-size: 16px;
+        gap: 10px;
+    }
+
+    .cart-controls button {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .add-button {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}

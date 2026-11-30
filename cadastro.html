@@ -1,0 +1,719 @@
+
+<!DOCTYPE html>
+<!-- Declara que este documento usa HTML5 -->
+
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastrar | Escola Digital Livre</title>
+    <!-- Cada página tem um título diferente na aba do navegador -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Conecta o arquivo de estilos (CSS). Todas as páginas usam o MESMO style.css -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Importando fonte do Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet">
+    <!-- Ícones Material Symbols (Google Fonts) -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Font Awesome: ícones das redes sociais no rodapé -->
+</head>
+
+<body class="auth-page">
+    <!-- Mesma estrutura da página entrar.html, mas com o formulário de cadastro -->
+
+    <div class="auth-wrapper">
+
+        <!-- LADO ESQUERDO: painel colorido com a logo e as vantagens. -->
+        <aside class="auth-side">
+
+            <a href="index.html" class="logo">
+
+                <img src="./assets/logo.png" alt="Logo Escola Digital Livre">
+
+                <span class="logo-text">
+                    <span class="logo-title">Escola Digital Livre</span>
+                    <span class="logo-subtitle">Tecnologia para todos</span>
+                </span>
+
+            </a>
+
+            <div>
+
+                <h2 class="auth-side-title">
+                    Aprenda tecnologia de forma simples e gratuita
+                </h2>
+
+                <ul class="auth-benefits">
+
+                    <li>
+                        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                        Cursos 100% gratuitos
+                    </li>
+
+                    <li>
+                        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                        Conteúdo feito para iniciantes
+                    </li>
+
+                    <li>
+                        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                        Estude quando e onde quiser
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <small class="auth-side-footer">
+                &copy; Escola Digital Livre
+            </small>
+
+        </aside>
+
+
+        <!-- LADO DIREITO: o formulário de cadastro -->
+
+        <main class="auth-main">
+
+            <a href="index.html" class="auth-back">
+
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">
+                    arrow_back
+                </span>
+
+                Voltar para o início
+
+            </a>
+
+
+            <div class="auth-card">
+
+                <h1 class="auth-title">
+                    Crie sua conta
+                </h1>
+
+                <p class="auth-subtitle">
+                    É rápido, fácil e gratuito.
+                </p>
+
+
+                <!-- FORMULÁRIO DE CADASTRO -->
+
+                <form id="form-cadastro">
+
+                    <!-- CAMPO DE NOME -->
+
+                    <div class="form-group">
+
+                        <label for="cadastro-nome">
+                            Nome completo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cadastro-nome"
+                            name="nome"
+                            class="form-control"
+                            placeholder="Seu nome"
+                            autocomplete="name"
+                            minlength="2"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CAMPO DE E-MAIL -->
+
+                    <div class="form-group">
+
+                        <label for="cadastro-email">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="cadastro-email"
+                            name="email"
+                            class="form-control"
+                            placeholder="seuemail@exemplo.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CAMPO DE SENHA -->
+
+                    <div class="form-group">
+
+                        <label for="cadastro-senha">
+                            Senha
+                        </label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="cadastro-senha"
+                                name="senha"
+                                class="form-control"
+                                placeholder="Crie uma senha"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+
+                            <!-- Botão para mostrar ou esconder a senha -->
+
+                            <button
+                                type="button"
+                                class="toggle-senha"
+                                data-alvo="cadastro-senha"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false"
+                            >
+
+                                <span class="material-symbols-outlined" aria-hidden="true">
+                                    visibility
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                        <!-- Dica que aparece embaixo do campo -->
+
+                        <small class="form-hint">
+                            Use pelo menos 6 caracteres.
+                        </small>
+
+                    </div>
+
+
+                    <!-- CONFIRMAÇÃO DE SENHA -->
+
+                    <div class="form-group">
+
+                        <label for="cadastro-confirmar">
+                            Confirmar senha
+                        </label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="cadastro-confirmar"
+                                name="confirmar-senha"
+                                class="form-control"
+                                placeholder="Digite a senha novamente"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-senha"
+                                data-alvo="cadastro-confirmar"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false"
+                            >
+
+                                <span class="material-symbols-outlined" aria-hidden="true">
+                                    visibility
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACEITE DOS TERMOS -->
+
+                    <div class="form-options">
+
+                        <label class="checkbox">
+
+                            <input
+                                type="checkbox"
+                                id="cadastro-termos"
+                                name="termos"
+                                required
+                            >
+
+                            <!-- required no checkbox: é obrigatório marcar -->
+
+                            <span>
+                                Li e aceito os
+                                <a href="#" class="form-link">termos de uso</a>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- BOTÃO DE CADASTRO -->
+
+                    <button
+                        type="submit"
+                        class="btn-form"
+                        id="btn-cadastrar"
+                    >
+                        Criar conta
+                    </button>
+
+
+                    <!-- MENSAGENS DE SUCESSO OU ERRO -->
+
+                    <p
+                        class="form-message"
+                        id="msg-cadastro"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <!-- LINK PARA LOGIN -->
+
+                <p class="auth-switch">
+
+                    Já tem uma conta?
+
+                    <a href="entrar.html" class="form-link">
+                        Entrar
+                    </a>
+
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- 1º) Biblioteca do Supabase -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- 2º) Nossa conexão com o projeto no Supabase -->
+
+    <script src="js/supabase-config.js"></script>
+
+
+    <!-- 3º) Nosso script principal -->
+
+    <script src="js/script.js"></script>
+
+
+    <!-- 4º) Funções específicas da página de cadastro -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Localiza os elementos do formulário
+
+            const formulario = document.getElementById("form-cadastro");
+
+            const campoNome = document.getElementById("cadastro-nome");
+
+            const campoEmail = document.getElementById("cadastro-email");
+
+            const campoSenha = document.getElementById("cadastro-senha");
+
+            const campoConfirmar = document.getElementById("cadastro-confirmar");
+
+            const campoTermos = document.getElementById("cadastro-termos");
+
+            const botaoCadastrar = document.getElementById("btn-cadastrar");
+
+            const mensagem = document.getElementById("msg-cadastro");
+
+
+            // Verifica se os elementos existem
+
+            if (
+                !formulario ||
+                !campoNome ||
+                !campoEmail ||
+                !campoSenha ||
+                !campoConfirmar ||
+                !campoTermos ||
+                !botaoCadastrar ||
+                !mensagem
+            ) {
+
+                console.error("Não foi possível localizar os elementos do cadastro.");
+
+                return;
+
+            }
+
+
+            // =========================================
+            // FUNÇÃO PARA MOSTRAR MENSAGENS
+            // =========================================
+
+            function mostrarMensagem(texto, tipo) {
+
+                mensagem.textContent = texto;
+
+                mensagem.className = "form-message " + tipo;
+
+            }
+
+
+            // =========================================
+            // MOSTRAR E ESCONDER SENHAS
+            // =========================================
+
+            document.querySelectorAll(".toggle-senha").forEach(function (botao) {
+
+                botao.addEventListener("click", function () {
+
+                    const idCampo = botao.getAttribute("data-alvo");
+
+                    const campo = document.getElementById(idCampo);
+
+                    if (!campo) return;
+
+                    const mostrando = campo.type === "password";
+
+                    campo.type = mostrando ? "text" : "password";
+
+                    botao.setAttribute(
+                        "aria-label",
+                        mostrando ? "Esconder senha" : "Mostrar senha"
+                    );
+
+                    botao.setAttribute(
+                        "aria-pressed",
+                        String(mostrando)
+                    );
+
+                    const icone = botao.querySelector("span");
+
+                    if (icone) {
+
+                        icone.textContent = mostrando
+                            ? "visibility_off"
+                            : "visibility";
+
+                    }
+
+                });
+
+            });
+
+
+            // =========================================
+            // VERIFICAÇÃO DAS SENHAS
+            // =========================================
+
+            function verificarSenhas() {
+
+                if (
+                    campoConfirmar.value !== "" &&
+                    campoSenha.value !== campoConfirmar.value
+                ) {
+
+                    campoConfirmar.setCustomValidity("As senhas não são iguais.");
+
+                } else {
+
+                    campoConfirmar.setCustomValidity("");
+
+                }
+
+            }
+
+
+            campoSenha.addEventListener("input", verificarSenhas);
+
+            campoConfirmar.addEventListener("input", verificarSenhas);
+
+
+            // =========================================
+            // CADASTRO COM SUPABASE
+            // =========================================
+
+            formulario.addEventListener("submit", async function (evento) {
+
+                // Impede que o formulário recarregue a página
+
+                evento.preventDefault();
+
+
+                // Obtém os dados digitados
+
+                const nome = campoNome.value.trim();
+
+                const email = campoEmail.value.trim();
+
+                const senha = campoSenha.value;
+
+                const confirmarSenha = campoConfirmar.value;
+
+
+                // Verifica o nome
+
+                if (nome.length < 2) {
+
+                    mostrarMensagem(
+                        "Digite seu nome completo.",
+                        "erro"
+                    );
+
+                    campoNome.focus();
+
+                    return;
+
+                }
+
+
+                // Verifica o e-mail
+
+                if (!campoEmail.checkValidity()) {
+
+                    mostrarMensagem(
+                        "Digite um e-mail válido.",
+                        "erro"
+                    );
+
+                    campoEmail.focus();
+
+                    return;
+
+                }
+
+
+                // Verifica o tamanho da senha
+
+                if (senha.length < 6) {
+
+                    mostrarMensagem(
+                        "A senha precisa ter pelo menos 6 caracteres.",
+                        "erro"
+                    );
+
+                    campoSenha.focus();
+
+                    return;
+
+                }
+
+
+                // Verifica se as senhas são iguais
+
+                if (senha !== confirmarSenha) {
+
+                    mostrarMensagem(
+                        "As senhas não são iguais. Confira e tente novamente.",
+                        "erro"
+                    );
+
+                    campoConfirmar.focus();
+
+                    return;
+
+                }
+
+
+                // Verifica se os termos foram aceitos
+
+                if (!campoTermos.checked) {
+
+                    mostrarMensagem(
+                        "Você precisa aceitar os termos de uso.",
+                        "erro"
+                    );
+
+                    campoTermos.focus();
+
+                    return;
+
+                }
+
+
+                // Verifica se o Supabase está configurado
+
+                if (
+                    typeof window.supabase === "undefined" ||
+                    typeof window.supabaseClient === "undefined"
+                ) {
+
+                    mostrarMensagem(
+                        "Erro de conexão. Verifique a configuração do Supabase.",
+                        "erro"
+                    );
+
+                    console.error("Supabase ou supabaseClient não encontrado.");
+
+                    return;
+
+                }
+
+
+                // Desativa o botão durante o cadastro
+
+                botaoCadastrar.disabled = true;
+
+                botaoCadastrar.textContent = "Criando conta...";
+
+                mostrarMensagem(
+                    "Criando sua conta, aguarde...",
+                    "carregando"
+                );
+
+
+                try {
+
+                    // Envia os dados para o Supabase
+
+                    const { data, error } =
+                        await window.supabaseClient.auth.signUp({
+
+                            email: email,
+
+                            password: senha,
+
+                            options: {
+
+                                // Salva o nome nos metadados do usuário
+
+                                data: {
+                                    full_name: nome
+                                },
+
+                                // Endereço para retorno após confirmação do e-mail
+
+                                emailRedirectTo: window.location.origin +
+                                    window.location.pathname.replace(
+                                        /cadastro\.html$/,
+                                        "entrar.html"
+                                    )
+
+                            }
+
+                        });
+
+
+                    // Verifica se ocorreu algum erro
+
+                    if (error) {
+
+                        console.error("Erro no cadastro:", error);
+
+                        if (error.message.toLowerCase().includes("already registered")) {
+
+                            mostrarMensagem(
+                                "Este e-mail já possui uma conta. Tente entrar.",
+                                "erro"
+                            );
+
+                        } else {
+
+                            mostrarMensagem(
+                                "Não foi possível criar sua conta. Confira os dados e tente novamente.",
+                                "erro"
+                            );
+
+                        }
+
+                        return;
+
+                    }
+
+
+                    // Verifica se o cadastro foi realizado
+
+                    if (!data || !data.user) {
+
+                        mostrarMensagem(
+                            "Não foi possível concluir o cadastro. Tente novamente.",
+                            "erro"
+                        );
+
+                        return;
+
+                    }
+
+
+                    // Verifica se a confirmação de e-mail está habilitada
+
+                    if (!data.session) {
+
+                        mostrarMensagem(
+                            "Cadastro realizado! Verifique seu e-mail para confirmar sua conta antes de entrar.",
+                            "sucesso"
+                        );
+
+                        formulario.reset();
+
+                        return;
+
+                    }
+
+
+                    // Caso a confirmação não seja necessária
+
+                    mostrarMensagem(
+                        "Conta criada com sucesso! Redirecionando...",
+                        "sucesso"
+                    );
+
+
+                    // Redireciona para a página inicial
+
+                    setTimeout(function () {
+
+                        window.location.href = "index.html";
+
+                    }, 1500);
+
+
+                } catch (erro) {
+
+                    console.error("Erro inesperado no cadastro:", erro);
+
+                    mostrarMensagem(
+                        "Ocorreu um erro inesperado. Tente novamente.",
+                        "erro"
+                    );
+
+                } finally {
+
+                    // Reativa o botão após a operação
+
+                    botaoCadastrar.disabled = false;
+
+                    botaoCadastrar.textContent = "Criar conta";
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
