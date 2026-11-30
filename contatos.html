@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | Zé Fominha Delivery</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Estilos extras só desta página -->
+    <style>
+        .page-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        .page-title {
+            font-size: 40px;
+            font-weight: 800;
+            margin: 0 0 8px;
+            color: #15151f;
+        }
+        .page-title span { color: #f10c1e; }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 17px;
+            margin: 0 0 40px;
+            max-width: 640px;
+            line-height: 1.6;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .contact-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .contact-card {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            background: #fff;
+            border: 1px solid #e8e8ee;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .04);
+            text-decoration: none;
+            color: inherit;
+        }
+        a.contact-card:hover { border-color: #f10c1e; }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #fff1f2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .contact-card h3 { margin: 0 0 4px; font-size: 17px; color: #15151f; }
+        .contact-card p { margin: 0; color: #666; font-size: 14px; line-height: 1.5; }
+
+        .form-box {
+            background: #fff;
+            border: 1px solid #e8e8ee;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+        }
+        .form-box h2 { margin: 0 0 6px; color: #15151f; }
+        .form-box > p { margin: 0 0 20px; color: #666; font-size: 14px; }
+
+        .form-box label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #15151f;
+        }
+
+        .form-box input,
+        .form-box textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #d9d9e3;
+            border-radius: 10px;
+            font: inherit;
+            margin-bottom: 16px;
+        }
+        .form-box input:focus,
+        .form-box textarea:focus {
+            outline: none;
+            border-color: #f10c1e;
+        }
+        .form-box textarea { min-height: 120px; resize: vertical; }
+
+        .form-box button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            padding: 14px;
+            border-radius: 10px;
+            background: #f10c1e;
+            color: #fff;
+        }
+        .form-box button:hover { opacity: .9; }
+
+        .form-aviso {
+            margin: 12px 0 0;
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+        }
+
+        @media (max-width: 800px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .page-title { font-size: 30px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO DO SITE -->
+    <header class="header">
+        <div class="header-container">
+
+            <a href="./index.html" class="logo">
+                <img src="./assets/Zefominhalogo.jpeg" alt="Zé Fominha logo" width="120">
+
+                <span class="logo-text">
+                    <span class="logo-title">Zé Fominha Delivery</span>
+                    <p>O sabor que mata sua fome!</p>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="./index.html" class="nav-link">Início</a>
+                <a href="./Cardapios.html" class="nav-link">Cardápio</a>
+                <a href="./Sobre.html" class="nav-link">Sobre</a>
+                <a href="./Contatos.html" class="nav-link active">Contato</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <div class="search-box">
+                    <input type="text" placeholder="Buscar no cardápio...">
+                    <span class="search-icon">⌕</span>
+                </div>
+
+                <a href="./Cardapios.html" class="btn-primary">
+                    Pedir agora
+                    <span class="cart-count">0</span>
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <main class="page-wrap">
+
+        <h1 class="page-title">Fale com o <span>Zé Fominha</span></h1>
+        <p class="page-subtitle">
+            Dúvidas, pedidos especiais ou elogios? Escolha o canal que preferir
+            ou mande uma mensagem pelo formulário.
+        </p>
+
+        <div class="contact-grid">
+
+            <!-- CANAIS DE CONTATO -->
+            <div class="contact-list">
+
+                <!-- TROQUE o número do WhatsApp: 55 + DDD + número, sem espaços -->
+                <a class="contact-card" href="https://wa.me/5563999999999" target="_blank" rel="noopener">
+                    <span class="contact-icon">💬</span>
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>(63) 99999-9999<br>Faça seu pedido pelo nosso WhatsApp.</p>
+                    </div>
+                </a>
+
+                <a class="contact-card" href="tel:+5563999999999">
+                    <span class="contact-icon">📞</span>
+                    <div>
+                        <h3>Telefone</h3>
+                        <p>(63) 99999-9999</p>
+                    </div>
+                </a>
+
+                <a class="contact-card" href="https://instagram.com/" target="_blank" rel="noopener">
+                    <span class="contact-icon">📸</span>
+                    <div>
+                        <h3>Instagram</h3>
+                        <p>@zefominhadelivery</p>
+                    </div>
+                </a>
+
+                <div class="contact-card">
+                    <span class="contact-icon">📍</span>
+                    <div>
+                        <h3>Endereço</h3>
+                        <p>Rua Exemplo, 123 - Centro<br>Atendemos por delivery.</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <span class="contact-icon">🕒</span>
+                    <div>
+                        <h3>Horário de funcionamento</h3>
+                        <p>Terça a domingo: 18h às 23h<br>Segunda: fechado</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FORMULÁRIO: abre o WhatsApp com a mensagem pronta -->
+            <div class="form-box">
+                <h2>Envie uma mensagem</h2>
+                <p>Preencha os campos e sua mensagem abre no WhatsApp, pronta para enviar.</p>
+
+                <label for="nome">Seu nome</label>
+                <input type="text" id="nome" placeholder="Como podemos te chamar?">
+
+                <label for="telefone">Telefone (opcional)</label>
+                <input type="text" id="telefone" placeholder="(00) 00000-0000">
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" placeholder="Escreva aqui sua dúvida, sugestão ou pedido..."></textarea>
+
+                <button type="button" id="enviar">Enviar pelo WhatsApp</button>
+                <p class="form-aviso" id="aviso"></p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        // TROQUE pelo número real: 55 + DDD + número, sem espaços
+        var NUMERO_WHATSAPP = "5563999999999";
+
+        var botao = document.getElementById("enviar");
+        var aviso = document.getElementById("aviso");
+
+        botao.addEventListener("click", function () {
+            var nome = document.getElementById("nome").value.trim();
+            var telefone = document.getElementById("telefone").value.trim();
+            var mensagem = document.getElementById("mensagem").value.trim();
+
+            if (nome === "" || mensagem === "") {
+                aviso.textContent = "Preencha pelo menos o nome e a mensagem.";
+                return;
+            }
+
+            var texto = "Olá, Zé Fominha! Meu nome é " + nome + "." +
+                (telefone ? " Meu telefone: " + telefone + "." : "") +
+                "\n\n" + mensagem;
+
+            var link = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(texto);
+            aviso.textContent = "";
+            window.open(link, "_blank");
+        });
+
+        // Se alguma imagem falhar, mostra um 🍔 no lugar
+        document.querySelectorAll("img").forEach(function (img) {
+            img.addEventListener("error", function () {
+                var svg =
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500">' +
+                    '<rect width="100%" height="100%" fill="#f1f3f5"/>' +
+                    '<text x="50%" y="50%" font-size="110" text-anchor="middle" dominant-baseline="middle">🍔</text></svg>';
+                var url = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+                if (img.src !== url) { img.src = url; }
+            });
+        });
+    </script>
+
+</body>
+</html>
+```[cite: 4]

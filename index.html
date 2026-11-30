@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio | Zé Fominha Delivery</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Estilos extras só desta página -->
+    <style>
+        .hidden {
+            display: none !important;
+        }
+
+        .empty-message {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        .empty-message.show {
+            display: block;
+        }
+
+        .category {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO DO SITE -->
+    <header class="header">
+        <div class="header-container">
+
+            <a href="./index.html" class="logo">
+                <img src="./assets/Zefominhalogo.jpeg"
+                     alt="Zé Fominha logo" width="120">
+
+                <span class="logo-text">
+                    <span class="logo-title">Zé Fominha Delivery</span>
+                    <p>O sabor que mata sua fome!</p>
+                </span>
+            </a>
+
+            <nav class="main-nav">
+                <a href="./index.html" class="nav-link">Início</a>
+                <a href="./Cardapios.html" class="nav-link active">Cardápio</a>
+                <a href="./Sobre.html" class="nav-link">Sobre</a>
+                <a href="./Contatos.html" class="nav-link">Contato</a>
+            </nav>
+
+            <div class="header-actions">
+
+    <div class="search-box">
+        <input type="text" placeholder="Buscar no cardápio...">
+        <span class="search-icon">⌕</span>
+    </div>
+
+    <!-- BOTÃO DE LOGIN -->
+    <button type="button" id="zf-auth-trigger" class="btn-primary zf-auth-trigger">
+        Entrar / Criar conta
+    </button>
+
+    <!-- BOTÃO DE PEDIDO -->
+    <a href="#produtos" class="btn-primary">
+        Pedir agora
+        <span class="cart-count">0</span>
+    </a>
+
+</div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="products-section" id="produtos">
+
+            <div class="products-container">
+
+                <!-- TÍTULO DA PÁGINA -->
+                <div class="products-heading">
+                    <div>
+                        <h2>Nosso cardápio</h2>
+                        <p>Escolha a categoria e monte seu pedido do seu jeito.</p>
+                    </div>
+
+                    <a href="./index.html" class="see-more">
+                        ← Voltar ao início
+                    </a>
+                </div>
+
+                <!-- CATEGORIAS (funcionam como filtro) -->
+                <div class="categories">
+                    <button class="category active" data-filtro="todos">Todos</button>
+                    <button class="category" data-filtro="hamburgueres">Hambúrgueres</button>
+                    <button class="category" data-filtro="combos">Combos</button>
+                    <button class="category" data-filtro="acompanhamentos">Acompanhamentos</button>
+                    <button class="category" data-filtro="bebidas">Bebidas</button>
+                </div>
+
+                <!-- LISTA DE PRODUTOS -->
+                <div class="product-grid">
+
+                    <!-- ===== HAMBÚRGUERES ===== -->
+
+                    <article class="product-card" data-categoria="hamburgueres">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85"
+                                 alt="Hambúrguer Zé Fominha" loading="lazy">
+                            <span class="product-tag">Mais pedido</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Zé Fominha</h3>
+                            <p>Hambúrguer artesanal, queijo, salada e molho especial da casa.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 25,90</strong>
+                                <button class="add-button" aria-label="Adicionar Zé Fominha">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="hamburgueres">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=85"
+                                 alt="Hambúrguer Zé Bacon" loading="lazy">
+                            <span class="product-tag">Especial</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Zé Bacon</h3>
+                            <p>Hambúrguer artesanal com bacon crocante, queijo derretido e molho especial.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 29,90</strong>
+                                <button class="add-button" aria-label="Adicionar Zé Bacon">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="hamburgueres">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85"
+                                 alt="Hambúrguer Zé Duplo" loading="lazy">
+                            <span class="product-tag">Reforçado</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Zé Duplo</h3>
+                            <p>Dois hambúrgueres, queijo em dobro, cebola e molho especial.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 34,90</strong>
+                                <button class="add-button" aria-label="Adicionar Zé Duplo">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="hamburgueres">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=700&q=85"
+                                 alt="Hambúrguer de frango crocante" loading="lazy">
+                            <span class="product-tag">Crocante</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Zé Frango</h3>
+                            <p>Filé de frango empanado, queijo, alface, tomate e maionese temperada.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 27,90</strong>
+                                <button class="add-button" aria-label="Adicionar Zé Frango">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ===== COMBOS ===== -->
+
+                    <article class="product-card" data-categoria="combos">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85"
+                                 alt="Combo Clássico" loading="lazy">
+                            <span class="product-tag">Combo</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Combo Clássico</h3>
+                            <p>Hambúrguer clássico acompanhado de batata frita.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 34,90</strong>
+                                <button class="add-button" aria-label="Adicionar Combo Clássico">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="combos">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85"
+                                 alt="Combo Zé Completo" loading="lazy">
+                            <span class="product-tag">Completo</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Combo Zé Completo</h3>
+                            <p>Zé Bacon, batata especial e refrigerante lata.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 44,90</strong>
+                                <button class="add-button" aria-label="Adicionar Combo Zé Completo">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ===== ACOMPANHAMENTOS ===== -->
+
+                    <article class="product-card" data-categoria="acompanhamentos">
+                        <div class="product-image">
+                            <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85"
+                                 alt="Batata Especial" loading="lazy">
+                            <span class="product-tag">Crocante</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Batata Especial</h3>
+                            <p>Batatas crocantes com queijo e tempero especial.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 16,90</strong>
+                                <button class="add-button" aria-label="Adicionar Batata Especial">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="acompanhamentos">
+                        <div class="product-image">
+                            <!-- Coloque uma foto em assets/onion-rings.jpg; enquanto isso aparece o emoji -->
+                            <img src="./assets/onion-rings.jpg"
+                                 data-emoji="🧅"
+                                 alt="Onion rings" loading="lazy">
+                            <span class="product-tag">Novo</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Onion Rings</h3>
+                            <p>Anéis de cebola empanados e fritos na hora.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 18,90</strong>
+                                <button class="add-button" aria-label="Adicionar Onion Rings">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ===== BEBIDAS ===== -->
+
+                    <article class="product-card" data-categoria="bebidas">
+                        <div class="product-image">
+                            <img src="./assets/refrigerante.jpg"
+                                 data-emoji="🥤"
+                                 alt="Refrigerante lata" loading="lazy">
+                            <span class="product-tag">Gelado</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Refrigerante Lata</h3>
+                            <p>Lata 350 ml, bem gelada.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 6,00</strong>
+                                <button class="add-button" aria-label="Adicionar Refrigerante Lata">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="bebidas">
+                        <div class="product-image">
+                            <img src="./assets/suco.jpg"
+                                 data-emoji="🍊"
+                                 alt="Suco natural" loading="lazy">
+                            <span class="product-tag">Natural</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Suco Natural</h3>
+                            <p>Suco de fruta da estação, 400 ml.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 9,00</strong>
+                                <button class="add-button" aria-label="Adicionar Suco Natural">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-categoria="bebidas">
+                        <div class="product-image">
+                            <img src="./assets/agua.jpg"
+                                 data-emoji="💧"
+                                 alt="Água mineral" loading="lazy">
+                            <span class="product-tag">Leve</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Água Mineral</h3>
+                            <p>Garrafa 500 ml, com ou sem gás.</p>
+
+                            <div class="product-bottom">
+                                <strong class="price">R$ 4,00</strong>
+                                <button class="add-button" aria-label="Adicionar Água Mineral">+</button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+                <!-- Fim da lista de produtos -->
+
+                <p class="empty-message" id="vazio">
+                    Nenhum item encontrado. 😕
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // ---------- PLANO B PARA IMAGENS ----------
+        document.querySelectorAll("img").forEach(function (img) {
+            img.addEventListener("error", function () {
+                var emoji = img.dataset.emoji || "🍔";
+
+                var svg =
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500">' +
+                    '<rect width="100%" height="100%" fill="#f1f3f5"/>' +
+                    '<text x="50%" y="50%" font-size="110" text-anchor="middle" dominant-baseline="middle">' +
+                    emoji + '</text></svg>';
+
+                var url = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+
+                if (img.src !== url) {
+                    img.src = url;
+                }
+            });
+        });
+
+        // ---------- FILTRO POR CATEGORIA + BUSCA ----------
+        var botoes = document.querySelectorAll(".category");
+        var cards = document.querySelectorAll(".product-card");
+        var busca = document.getElementById("busca");
+        var vazio = document.getElementById("vazio");
+        var filtroAtual = "todos";
+
+        function aplicarFiltros() {
+            var termo = busca.value.trim().toLowerCase();
+            var visiveis = 0;
+
+            cards.forEach(function (card) {
+                var categoriaOk =
+                    filtroAtual === "todos" ||
+                    card.dataset.categoria === filtroAtual;
+
+                var textoOk =
+                    card.textContent.toLowerCase().indexOf(termo) !== -1;
+
+                if (categoriaOk && textoOk) {
+                    card.classList.remove("hidden");
+                    visiveis++;
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+
+            vazio.classList.toggle("show", visiveis === 0);
+        }
+
+        botoes.forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                botoes.forEach(function (b) {
+                    b.classList.remove("active");
+                });
+
+                botao.classList.add("active");
+                filtroAtual = botao.dataset.filtro;
+
+                aplicarFiltros();
+            });
+        });
+
+        busca.addEventListener("input", aplicarFiltros);
+
+        // ---------- CONTADOR DO PEDIDO ----------
+        var contador = document.getElementById("contador");
+        var total = 0;
+
+        document.querySelectorAll(".add-button").forEach(function (botao) {
+            botao.addEventListener("click", function () {
+                total++;
+                contador.textContent = total;
+            });
+        });
+    </script>
+<script src="./auth.js"></script>
+
+</body>
+</html>
